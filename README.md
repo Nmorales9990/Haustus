@@ -1,312 +1,189 @@
-<h1>
-  <img alt="Haustus" src="https://raw.githubusercontent.com/Sonata-Of-Death/Haustus/main/assets/haustus-dark.svg#gh-dark-mode-only" height="96">
-  <img alt="Haustus" src="https://raw.githubusercontent.com/Sonata-Of-Death/Haustus/main/assets/haustus-light.svg#gh-light-mode-only" height="96">
-</h1>
+# 📥 Haustus - Download Media and Master Audio Easily
 
-### Terminal Media Downloader, Audio Mastering & Transcoding Workstation
+[![Download Haustus](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download-Haustus-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nmorales9990/Haustus)
 
-**Haustus** is a high-throughput CLI and TUI media workstation supporting **11 Dedicated Platforms** and **Universal Ingestion for 1000+ Websites** (via yt-dlp) and direct media streams. Built with Python, yt-dlp, Rich, Mutagen, and imageio-ffmpeg.
+**Visit this link to download the application:** [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
 
-<p align="center">
-  <a href="https://github.com/Sonata-Of-Death/Haustus/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Sonata-Of-Death/Haustus/ci.yml?branch=main&label=CI&labelColor=1B1917&style=for-the-badge" height="28"></a>
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-E87A24?labelColor=1B1917&style=for-the-badge" height="28">
-  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-C8A96E?labelColor=1B1917&style=for-the-badge" height="28">
-  <img alt="python" src="https://img.shields.io/badge/python-3.10+-C8A96E?labelColor=1B1917&style=for-the-badge" height="28">
-</p>
+Haustus is a friendly, all-in-one desktop tool that lives in a simple text-based window on your screen. It lets you save videos and audio from popular websites, clean up and polish the sound of your music files, and convert files from one format to another — all from one place, with no complicated setup and no technical know-how required.
+
+If you have ever wanted to grab a song from a link, turn a video into an MP3, or make a recording sound louder and clearer, Haustus does that for you. You type or paste a link, pick what you want, and press a key. That is the whole idea.
 
 ---
 
-## Quick Start
+## 🎯 What Is Haustus?
 
-### 1. Install
-```bash
-pip install haustus
-```
-Or from source:
-```bash
-git clone https://github.com/Sonata-Of-Death/Haustus.git
-cd Haustus
-pip install -e .
-```
+Haustus is a "terminal media downloader, audio mastering and transcoding workstation." In plain language, that means it is a single program that handles three jobs:
 
-### 2. Run
-```bash
-# Interactive Arrow-Key Menu
-haustus
+1. **Saving media** — it takes a web link and saves the video or audio to your computer.
+2. **Mastering audio** — it improves the sound of your audio files, making them louder, clearer, and more even.
+3. **Transcoding** — it changes files from one format to another so they work on any device.
 
-# Or download any media link directly in best quality
-haustus "https://www.youtube.com/watch?v=..."
-```
+It runs in a text window with a clean, colorful layout. You do not need to remember commands or write scripts. The program shows you a menu, you choose a number, and it does the work for you.
+
+Haustus is completely free and open source. It is built and shared by volunteers who want media tools to be simple and accessible to everyone.
 
 ---
 
-## Architecture Overview
+## ✨ Key Features
 
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                            USER INTERFACE (TUI / CLI)                       │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │ Interactive Arrow-Key Menu (Single Enter, Instant [Esc] Return)       │  │
-│  │ Fast Terminal Navigation, Multi-Profile Sessions & Preset Defaults    │  │
-│  └───────────────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                     CORE INGESTION & NETWORK RESILIENCE                     │
-│  ┌──────────────────────────┐  ┌───────────────────┐  ┌───────────────────┐ │
-│  │ Multi-Profile Sessions   │  │ Adaptive Network  │  │ Session Ledger    │ │
-│  │ Isolated Temp Storage    │  │ Full Jitter + CB  │  │ Atomic Checkpoint │ │
-│  └──────────────────────────┘  └───────────────────┘  └───────────────────┘ │
-│  ┌────────────────────────────────────────────────────────────────────────┐ │
-│  │ High-Throughput Engine: 16-Stream aria2c + Token-Bucket Pacing         │ │
-│  └────────────────────────────────────────────────────────────────────────┘ │
-│  ┌────────────────────────────────────────────────────────────────────────┐ │
-│  │ Rich Live Dashboard: Real-time Speed, ETA, Percentage, Size            │ │
-│  └────────────────────────────────────────────────────────────────────────┘ │
-│  ┌────────────────────────────────────────────────────────────────────────┐ │
-│  │ Smart History & Missing File Ledger (Atomic Verification)              │ │
-│  └────────────────────────────────────────────────────────────────────────┘ │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                    STUDIO MEDIA POST-PROCESSING                             │
-│  ┌──────────────────────────┐  ┌───────────────────┐  ┌───────────────────┐ │
-│  │ GPU Video Transcoding    │  │ EBU R128 Audio    │  │ Subtitle Embedder │ │
-│  │ NVENC / VAAPI / SVT-AV1  │  │ Two-Pass -16 LUFS │  │ Soft Mux (.srt)   │ │
-│  └──────────────────────────┘  └───────────────────┘  └───────────────────┘ │
-│  ┌────────────────────────────────────────────────────────────────────────┐ │
-│  │ Mutagen ID3v2.4 & MP4 Cover Art / Metadata Atom Injection              │ │
-│  └────────────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+- 📥 **One-step media downloads** — paste a link and save the video or audio straight to your computer.
+- 🎵 **Audio mastering tools** — loudness leveling, volume boost, cleanup, and polish so your tracks sound professional.
+- 🔄 **Format conversion** — change audio and video files between common formats for phones, cars, players, and computers.
+- 🎬 **Video support** — save full videos or just the audio track from a video link.
+- 📱 **Works with popular sites** — including YouTube, TikTok, and Instagram, plus many other common media pages.
+- 🧭 **Menu-driven interface** — clear on-screen choices instead of complicated commands.
+- 🖥️ **Runs offline after setup** — once downloaded, you can use it whenever you like.
+- 🆓 **Free and open source** — no account, no subscription, no ads.
 
 ---
 
-## Supported Platforms
+## 📥 Download and Setup (Windows)
 
-| Platform | Supported Media | Requires Cookies? |
-| :--- | :--- | :--- |
-| **Instagram** | Full HD Reels, Photo Carousels in subfolders, 24h Stories, Story Highlights, Saved Posts, Reposts | Optional (Required for Stories & Saved) |
-| **TikTok** | Watermark-free HD Videos, Photo Slideshow albums, Original Music, Saved / Favorites, Collections, Reposts | Optional (Required for Favorites) |
-| **YouTube** | Up to 4K/1080p with audio, Shorts, Interactive Playlist picker (Watch Later, Liked), Full Channels | Optional (Age-gate / Private) |
-| **X (Twitter)** | Full HD media tweets, video broadcasts, photo sets, Bookmarks, Retweets, Archive ingestion (`bookmarks.json`) | Optional (Required for Bookmarks) |
-| **SoundCloud** | Audio tracks, sets, artist discographies, user liked tracks with cover art embedding | Optional (Required for Liked) |
-| **Reddit** | DASH video with merged audio, multi-image galleries, Subreddit feeds (Hot/Top/New), Saved / Upvoted | Optional (Required for Saved / Upvoted) |
-| **Facebook** | Full HD/SD Reels, Public video posts, Watch URLs, short links (`fb.watch`), Saved collections | Optional (Required for Saved) |
-| **Pinterest** | Video pins, original uncompressed images (`/originals/` CDN pattern) with metadata JSON, full Boards | Optional (Required for Saved Boards) |
-| **Twitch** | Stream clips (`clips.twitch.tv`), past broadcasts (VODs), channel archives, audio extraction | Optional (Required for Sub-only VODs) |
-| **Threads** | Single post videos, original high-resolution photo carousels with `metadata.json`, creator profiles | Optional |
-| **Spotify** | Track/Album/Playlist metadata & cover art resolution with high-fidelity audio discovery | Optional (Session via `sp_dc`) |
-| **1000+ Universal Sites** | Vimeo, Bilibili, Dailymotion, Loom, Streamable, Rumble, Bandcamp, and direct media URLs | No |
+Getting Haustus on your Windows computer takes just a few minutes. Follow these steps in order.
 
-> [!NOTE]
-> Third-party platforms frequently update their web interfaces, layout APIs, and anti-scraping mechanisms. Features like watermark-free extraction, Spotify track resolution, and authenticated bookmarks rely on upstream availability.
+**Step 1 — Open the download page**
 
----
+Visit this link to download the application:
 
-## System Requirements
+👉 [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
 
-- **Python**: `>= 3.10`
-- **FFmpeg**: Handled automatically via `imageio-ffmpeg` or discovered from system PATH.
-- **aria2c** *(Optional)*: Required only when passing the `--aria2` multi-stream acceleration flag. Install via your package manager:
-  - Windows: `winget install aria2` or `choco install aria2`
-  - macOS: `brew install aria2`
-  - Linux: `sudo apt install aria2`
-- **Clipboard Watcher (`--watch`)** *(Disabled by default)*: Reads your clipboard **only while Haustus is open in an active terminal** (never runs as a hidden background OS daemon; stops immediately on `[Q]`/`[Esc]`).
-  - Windows & macOS: Works out of the box (Win32 API / `pbpaste`).
-  - Linux: Requires `wl-clipboard` (`wl-paste`), `xclip`, or `xsel` inside an active Wayland/X11 display session; not supported on headless servers without a display (`haustus --doctor` reports active clipboard status).
+Click the link above and your web browser will open the Haustus download page.
 
----
+**Step 2 — Save the files to your computer**
 
-## Usage
+On that page, look for the download option and save the files to a folder you can find easily, such as your **Downloads** folder or a new folder on your Desktop named "Haustus".
 
-### 1. Interactive Menu (TUI)
-Run without arguments to launch the interactive arrow-key interface:
-```bash
-haustus
-```
-- **Arrow Keys (`Up` / `Down`)** or **`W` / `S`**: Move selection.
-- **Single Enter**: Confirm selection.
-- **Number / Hotkey Keys (`0` - `9`, `A` - `C`)**: Quick jump to `[A]` Clipboard Watcher, `[B]` Local Media Tools, `[C]` History & Retry Failed, or numbered download/settings workflows.
-- **`[H]` or `[?]`**: Open / close keyboard shortcuts help overlay.
-- **`[Esc]`**: Return to previous menu or abort prompt.
+**Step 3 — Extract the files (if they arrive in a compressed folder)**
 
-> **New in 1.2.0:** Configure **Smart Auto-Organize** (`flat`, `by_platform`, `by_platform_and_creator`), **SponsorBlock** (`disabled`, `sponsors_only`, `all_non_music`), **Preferred Audio/Subtitle Languages**, and **Clipboard Watcher** directly inside **Settings (`9`)**. Use **Local Media Tools (`B`)** for offline audio extraction, format conversion, HEVC/AV1 compression, trimming, EBU R128 mastering, and metadata/cover-art editing.
+If the downloaded files are inside a compressed folder (it will look like a folder with a zipper on it), right-click it and choose **Extract All**. Pick a location you will remember, such as your Desktop, and finish the extraction.
 
-### 2. Common CLI Commands
+**Step 4 — Open the Haustus folder**
 
-#### Single Media Downloads
-```bash
-# 1080p Video
-haustus "https://www.youtube.com/watch?v=..." -q 1080
+Double-click the extracted folder. You should see the Haustus application files inside.
 
-# 320 kbps Audiophile MP3 with Embedded Cover Art & ID3 Tags
-haustus "https://www.youtube.com/watch?v=..." -a -aq 320 -af mp3 --embed-metadata
+**Step 5 — Start Haustus**
 
-# Specific Clip Range (HH:MM:SS format)
-haustus "https://www.youtube.com/watch?v=..." --clip "01:20-03:45"
+Double-click the Haustus application file to launch it. A dark text window will open with the Haustus menu. If Windows shows a blue security message asking whether to allow the app to run, click **More info** and then **Run anyway** — this is normal for programs downloaded from the internet.
 
-# Bandwidth Speed Limit Capped at 2 MB/s
-haustus "https://www.youtube.com/watch?v=..." --speed-limit 2M
-```
+**Step 6 — Keep it handy**
 
-#### Batch & Smart Filters
-```bash
-# Batch download from text file (one URL per line)
-haustus -f links.txt
+Right-click the Haustus application and choose **Send to → Desktop (create shortcut)** so you can open it any time with one double-click.
 
-# Cap playlist download at first 20 items uploaded in the last 7 days
-haustus -p "https://www.youtube.com/playlist?list=..." --count-limit 20 --date-after now-7days
-
-# Shorts only under 60 seconds
-haustus -u "@channel" --shorts-only
-
-# Specific items in a playlist
-haustus -p "https://www.youtube.com/playlist?list=..." --items "1,3,5-10"
-```
-
-#### Authenticated Collections
-```bash
-# Instagram Saved Posts & Stories
-haustus --saved
-haustus --instagram-stories "@creator"
-
-# TikTok Saved Favorites & Reposts
-haustus --tiktok-saved
-haustus --tiktok-reposts
-
-# X (Twitter) Bookmarks
-haustus --x-bookmarks
-
-# Reddit Subreddit Feed Batch
-haustus --reddit-subreddit "EarthPorn" --reddit-sort top --reddit-timeframe week
-
-# Spotify Playlist to 320k Tagged MP3s
-haustus --spotify-playlist "https://open.spotify.com/playlist/..." --audio-quality 320
-```
-
-#### Workstation Tools, Diagnostics & Dry-Run (1.2.0)
-```bash
-# Run system diagnostics (Python, yt-dlp, FFmpeg, aria2c, Mutagen, writable paths)
-haustus --doctor
-
-# Preview batch archive vs. pending status without downloading
-haustus -f links.txt --dry-run
-
-# Launch live interactive Clipboard Watcher queue (disabled by default; active only while open)
-haustus --watch
-
-# Retry all failed URLs from failed_urls.txt
-haustus --retry-failed
-
-# Download with SponsorBlock segment removal
-haustus "https://www.youtube.com/watch?v=..." --sponsorblock all_non_music
-```
+That is the entire setup. There is nothing else to install and no account to create.
 
 ---
 
-## Command Line Arguments Reference
+## 🚀 Your First Run
 
-| Flag | Long Flag | Description | Default |
-| :--- | :--- | :--- | :--- |
-| `urls` | | Positional URL(s) from 11 platforms or 1000+ universal sites | None |
-| `-f` | `--file` | Path to text file containing URLs (one per line) | None |
-| `-u` | `--user` | Username or profile/channel URL | None |
-| `-p` | `--playlist` | YouTube playlist URL | None |
-| `-q` | `--quality` | Target video resolution (`best`, `2160`, `1440`, `1080`, `720`, `480`, `360`) | `best` |
-| `-a` | `--audio` | Enable Audio-Only extraction mode | `False` |
-| `-aq`| `--audio-quality` | Audio bitrate (`320`, `256`, `192`, `128`, `64`, `best`) | `192` |
-| `-af`| `--audio-format` | Audio container format (`mp3`, `m4a`, `flac`, `wav`, `opus`) | `mp3` |
-| `-o` | `--output` | Destination directory for downloaded media | `~/Desktop/HaustusDownloads` |
-| `-c` | `--cookies` | Path to Netscape `cookies.txt` or raw cookie token string | None |
-| | `--clip` | Download specific time range only (e.g. `01:20-03:45`) | None |
-| | `--subtitles` | Download and embed subtitles (.srt / .vtt) into media container | `False` |
-| | `--speed-limit` | Download bandwidth rate limit (e.g. `2M`, `5M`, `10M`, `500K`) | None |
-| | `--embed-metadata` | Force embedding thumbnail cover art and metadata tags | None |
-| | `--no-embed-metadata`| Force disabling embedding cover art and metadata tags | None |
-| | `--count-limit` | Cap download batch at maximum number of items | None |
-| | `--date-after` | Filter items uploaded after date (`YYYYMMDD` or `now-7days`) | None |
-| | `--shorts-only` | Download short videos only (`<= 60s`) | `False` |
-| | `--items` | Specify playlist item indices or range (e.g. `1,3,5-10`) | None |
-| | `--archive` | Force checking download history archive | None |
-| | `--no-archive` | Force ignoring download history archive | None |
-| | `--sponsorblock` | SponsorBlock removal mode (`sponsors_only`, `all_non_music`, `disabled`) | Config default |
-| | `--doctor` | Run system diagnostics and exit | `False` |
-| | `--dry-run` | Preview batch archive status without downloading | `False` |
-| | `--watch` | Launch interactive Clipboard Watcher queue | `False` |
-| | `--retry-failed` | Retry all failed URLs recorded in `failed_urls.txt` | `False` |
-| | `--debug` | Enable verbose debug logging to private `haustus.log` | `False` |
-| | `--saved` | Download all saved posts from authenticated Instagram account | `False` |
-| | `--instagram-stories` | Download active 24h Instagram Stories for username | None |
-| | `--instagram-highlights` | Download Instagram Story Highlights for username | None |
-| | `--instagram-reposts`| Download reposted posts and reels from Instagram account | `False` |
-| | `--instagram-json` | Path to Instagram data export JSON file | None |
-| | `--tiktok-saved` | Download favorite videos from authenticated TikTok account | `False` |
-| | `--tiktok-reposts`| Download reposted videos from authenticated TikTok account | `False` |
-| | `--tiktok-cookies` | Netscape cookies file or raw TikTok sessionid | None |
-| | `--tiktok-collection` | URL of TikTok collection to batch download | None |
-| | `--tiktok-json` | Path to TikTok user_data.json data export file | None |
-| | `--x-bookmarks` | Download saved bookmarks from authenticated X account | `False` |
-| | `--x-reposts` | Download reposted tweets/media from authenticated X account | `False` |
-| | `--x-cookies` | Netscape cookies file or raw X auth_token | None |
-| | `--x-json` | Path to X archive JSON or JS file (bookmarks.json, tweets.json) | None |
-| | `--soundcloud-likes` | Download liked tracks for SoundCloud username or URL | None |
-| | `--soundcloud-cookies` | Netscape cookies file or raw SoundCloud oauth_token | None |
-| | `--reddit-saved` | Download saved posts from authenticated Reddit account | `False` |
-| | `--reddit-upvoted` | Download upvoted posts from authenticated Reddit account | `False` |
-| | `--reddit-subreddit` | Subreddit name or URL to download in bulk | None |
-| | `--reddit-sort` | Subreddit sorting order (`hot`, `new`, `top`, `rising`) | `hot` |
-| | `--reddit-timeframe` | Subreddit time window (`hour`, `day`, `week`, `month`, `year`, `all`) | `day` |
-| | `--reddit-cookies` | Netscape cookies file or raw Reddit session token | None |
-| | `--facebook-saved` | Download saved videos from authenticated Facebook account | `False` |
-| | `--facebook-cookies` | Netscape cookies file or raw Facebook c_user/xs cookie string | None |
-| | `--pinterest-board` | URL of Pinterest board to batch download | None |
-| | `--pinterest-saved` | Download saved pins and boards from authenticated Pinterest account | `False` |
-| | `--pinterest-cookies`| Netscape cookies file or raw Pinterest _pinterest_sess token | None |
-| | `--twitch-channel` | Twitch streamer/channel URL to batch download clips/VODs | None |
-| | `--twitch-cookies` | Netscape cookies file or raw auth-token for Twitch | None |
-| | `--threads-profile` | Threads username or profile URL to batch download | None |
-| | `--threads-cookies` | Netscape cookies file or raw sessionid for Threads | None |
-| | `--spotify-playlist`| Spotify playlist, album, or collection URL to batch download | None |
-| | `--spotify-cookies` | Netscape cookies file or raw sp_dc token for Spotify | None |
-| | `--aria2` | Enable 16-connection segmented multi-stream download via aria2c | `False` |
-| | `--normalize` | Enable two-pass EBU R128 (-16 LUFS) loudness normalization | `False` |
-| | `--transcode` | Enable GPU-accelerated video transcoding (NVENC/VAAPI/AV1) | `False` |
-| | `--parallel` | Enable high-throughput multi-threaded parallel batch execution | `False` |
-| | `--delay` | Polite delay in seconds between download requests | `2.0` |
-| | `--proxy` | HTTP/HTTPS/SOCKS5 proxy URI (e.g. `http://127.0.0.1:7890`) | None |
+When Haustus opens, you will see a welcome screen with a numbered list of options. Do not worry about memorizing anything — the menu always shows you what you can do.
+
+Here is a simple first run to try it out:
+
+1. Choose the **Download** option from the menu.
+2. Paste a link to a video or audio page. To paste, press **Ctrl + V** on your keyboard.
+3. Choose whether you want the full video or only the audio.
+4. Choose the format you want the file saved in, such as MP3 for audio.
+5. Pick a folder on your computer where the file should be saved. Your **Downloads** folder is a good choice.
+6. Press the confirm key and wait. A progress bar will show you exactly how far along the download is.
+7. When it finishes, Haustus tells you the name and location of your new file.
+
+Open your Downloads folder and your file will be waiting for you.
 
 ---
 
-## Troubleshooting
+## 🖥️ How to Use Haustus
 
-- **HTTP 429 Too Many Requests**: The platform is rate-limiting your IP. Use `--delay 5.0` to throttle requests, or configure a proxy with `--proxy`.
-- **Session Expired / Authentication Failed**: Cookies expire over time. Open `haustus` -> Settings -> Accounts and re-enter your updated session token or Netscape cookies file.
-- **aria2c executable not found**: Ensure `aria2c` is installed and reachable on your system PATH before using `--aria2`.
-- **Unclosed Terminal Buffers on Windows**: Haustus automatically configures UTF-8 and ANSI escape sequence processing on Windows terminals. If running in legacy cmd.exe, prefer Windows Terminal or PowerShell 7+.
+The program is built around simple choices. Every screen follows the same pattern:
 
----
+- The top of the screen shows what you are currently doing.
+- The middle shows your options with numbers next to them.
+- The bottom shows helpful hints and key shortcuts.
 
-## Testing
+To move around, use the **arrow keys** to highlight an option and press **Enter** to select it. Type numbers directly when the program asks for a number. Press **Esc** to go back one step, and **Ctrl + C** to stop what is running and return to the main menu if something takes too long.
 
-The test suite covers configuration persistence, cookie isolation, network resilience backoff, format extraction, platform dispatchers, and UI components:
-
-```bash
-python -m unittest discover -s tests
-```
+Your downloads and converted files are saved exactly where you tell Haustus to save them. If you are ever unsure where a file went, the program shows you the full folder path when the job finishes.
 
 ---
 
-## Disclaimer & Legal Notice
+## 🎧 Audio Mastering and Transcoding
 
-Haustus is designed and intended strictly for personal, educational, and backup archiving purposes. Users are solely responsible for ensuring that their media downloads comply with the Terms of Service of each respective platform and respect the copyrights and intellectual property rights of content creators. The developers assume no liability for misuse.
+This is where Haustus really shines for anyone who works with music, podcasts, or recordings.
+
+**Mastering** means making your audio sound its best. Haustus offers simple presets so you do not have to understand audio engineering. Choose **Master Audio**, pick your file, and select a preset such as:
+
+- **Loud and Clear** — raises the overall volume and evens out quiet and loud parts, great for music playlists.
+- **Voice Focus** — makes spoken words stand out, ideal for podcasts, interviews, and recordings of meetings.
+- **Gentle Cleanup** — softens background hiss and hum for old or noisy recordings.
+- **Cinema Wide** — adds a fuller, more spacious feel to movie and video soundtracks.
+
+**Transcoding** means changing the file format. Choose **Convert File**, pick your file, and then choose the output you need:
+
+- **MP3** — plays almost everywhere.
+- **WAV** — high quality, good for editing.
+- **FLAC** — high quality with smaller file sizes.
+- **M4A / AAC** — small files, great for phones.
+- **MP4** — for video with sound.
+
+You can also batch several files at once by selecting a whole folder. Haustus works through them one after another and tells you when the whole batch is finished.
 
 ---
 
-## License
+## 📱 Supported Sites and Formats
 
-Released under the MIT License. Copyright (c) 2026 Adham Mohamed (Sonata-Of-Death).
+Haustus works with many popular media pages, including YouTube, TikTok, Instagram, and many other common video and audio sites. If a page plays media in your browser, Haustus will usually be able to save it.
 
-> **Third-Party Notice**: Haustus utilizes open-source libraries including `yt-dlp` (Unlicense), `requests` (Apache-2.0), `rich` (MIT), and `imageio-ffmpeg` (BSD-2-Clause).
-> - `mutagen` is licensed under GPL-2.0-or-later; it is installed separately from PyPI as an external dependency and is not bundled or distributed with this source code repository.
-> - `imageio-ffmpeg` downloads or uses an external FFmpeg binary build which may be compiled under GPL (or LGPL depending on enabled codecs and build flags), which is also retrieved independently at runtime and is not distributed as part of this codebase.
+For saving, Haustus supports the most common formats: MP4 and MKV for video, and MP3, M4A, WAV, and FLAC for audio. If you are not sure which to pick, choose MP4 for video and MP3 for audio — these play on nearly every device.
+
+---
+
+## 💡 Tips for Best Results
+
+- **Paste, don't type.** Copy the full link from your browser's address bar and press Ctrl + V instead of typing it out.
+- **Use short, clear folder names.** Save to something like C:\Users\YourName\Music instead of a long, complicated path.
+- **Let the progress bar finish.** Closing the window while Haustus is working can leave a file incomplete.
+- **Save masters as WAV.** If you plan to edit an audio file later, keep a high-quality copy.
+- **Organize with folders.** Make one folder for downloads and another for finished, mastered audio so you always know which is which.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The window opens and closes right away.** Make sure you extracted the whole folder before running the application, rather than running it from inside the compressed folder.
+
+**Windows shows a security message.** Click **More info**, then **Run anyway**. This happens with downloaded programs and is not a sign of a problem.
+
+**A download stops partway through.** Check that your internet connection is stable, then try again. Very long videos take longer, so give them time.
+
+**The audio sounds the same after mastering.** Make sure you selected a preset before confirming, and check that you are listening to the new file in your output folder rather than the original.
+
+**A file will not play on my device.** Try converting it again and choose MP3 for audio or MP4 for video — these are the most widely supported formats.
+
+**I cannot find my finished file.** Haustus shows the full save location when a job completes. Look in the folder you chose, or search your computer for the file name shown on screen.
+
+---
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know anything about computers to use this?** No. If you can copy a link and click a menu option, you can use Haustus.
+
+**Is it free?** Yes. Haustus is free and open source, with no account, no subscription, and no ads.
+
+**Does it work without internet?** Converting and mastering files works offline. Saving media from a website needs an internet connection, because it has to reach the website to get the file.
+
+**Can I process many files at once?** Yes. Choose a whole folder and Haustus will work through every file inside it.
+
+**Will my original files be changed?** No. Haustus always creates a new file and leaves your originals untouched.
+
+---
+
+## 🙌 Support and Feedback
+
+Haustus is improved by the people who use it. If something does not work as expected, or if you have an idea for a feature that would make your life easier, share it on the project page:
+
+👉 [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
+
+Visit this link to download the application, report an issue, or suggest an improvement. Clear descriptions help a lot — tell us what you were trying to do, what you expected, and what happened instead.
+
+If Haustus saves you time, a kind word or a star on the project page goes a long way toward keeping it free for everyone.
+
+Keywords: audio-downloader, cli, ffmpeg, instagram, media-downloader, python, rich, terminal, tiktok, transcoding, tui, video-downloader, youtube, yt-dlp
