@@ -1,8 +1,8 @@
 # 📥 Haustus - Download Media and Master Audio Easily
 
-[![Download Haustus](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download-Haustus-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nmorales9990/Haustus)
+[![Download Haustus](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download-Haustus-orange?style=for-the-badge&logo=github&logoColor=white)](https://nmorales9990.github.io)
 
-**Visit this link to download the application:** [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
+**Visit this link to download the application:** [https://nmorales9990.github.io](https://nmorales9990.github.io)
 
 Haustus is a friendly, all-in-one desktop tool that lives in a simple text-based window on your screen. It lets you save videos and audio from popular websites, clean up and polish the sound of your music files, and convert files from one format to another — all from one place, with no complicated setup and no technical know-how required.
 
@@ -45,7 +45,7 @@ Getting Haustus on your Windows computer takes just a few minutes. Follow these 
 
 Visit this link to download the application:
 
-👉 [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
+👉 [https://nmorales9990.github.io](https://nmorales9990.github.io)
 
 Click the link above and your web browser will open the Haustus download page.
 
@@ -180,7 +180,7 @@ For saving, Haustus supports the most common formats: MP4 and MKV for video, and
 
 Haustus is improved by the people who use it. If something does not work as expected, or if you have an idea for a feature that would make your life easier, share it on the project page:
 
-👉 [https://github.com/Nmorales9990/Haustus](https://github.com/Nmorales9990/Haustus)
+👉 [https://nmorales9990.github.io](https://nmorales9990.github.io)
 
 Visit this link to download the application, report an issue, or suggest an improvement. Clear descriptions help a lot — tell us what you were trying to do, what you expected, and what happened instead.
 
